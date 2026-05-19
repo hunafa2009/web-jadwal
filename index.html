@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUNAFA NOTES</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#1e1e2f,#2d1b4e,#111);
+      color:white;
+      min-height:100vh;
+      padding:30px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .judul{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .judul h1{
+      font-size:52px;
+      color:#9d6cff;
+      text-shadow:0 0 18px #8f5bff;
+      letter-spacing:4px;
+    }
+
+    .judul p{
+      margin-top:10px;
+      color:#d0d0d0;
+      font-size:15px;
+    }
+
+    .jam{
+      width:260px;
+      margin:0 auto 30px;
+      padding:18px;
+      text-align:center;
+      background:rgba(255,255,255,0.08);
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(8px);
+      box-shadow:0 0 20px rgba(143,91,255,0.3);
+    }
+
+    .jam h2{
+      font-size:14px;
+      color:#bba4ff;
+      margin-bottom:8px;
+      letter-spacing:2px;
+    }
+
+    #clock{
+      font-size:38px;
+      font-weight:bold;
+      color:white;
+      text-shadow:0 0 10px #8f5bff;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:25px;
+      border-radius:20px;
+      margin-bottom:20px;
+      backdrop-filter:blur(8px);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 20px rgba(143,91,255,0.5);
+    }
+
+    .card h2{
+      margin-bottom:15px;
+      color:#b388ff;
+    }
+
+    .jadwal{
+      display:flex;
+      justify-content:space-between;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .jadwal:last-child{
+      border-bottom:none;
+    }
+
+    .btn{
+      margin-top:20px;
+      display:inline-block;
+      padding:12px 20px;
+      background:#8f5bff;
+      color:white;
+      text-decoration:none;
+      border-radius:12px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#6f39e8;
+      transform:scale(1.05);
+    }
+
+    .quote{
+      text-align:center;
+      margin-top:25px;
+      color:#d6d6d6;
+      font-style:italic;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="judul">
+      <h1>HUNAFA</h1>
+      <p>Tempat nyatet jadwal, target, dan hal yang biasanya manusia lupa 5 menit kemudian.</p>
+    </div>
+
+    <div class="jam">
+      <h2>JAM DIGITAL</h2>
+      <div id="clock">00:00:00</div>
+    </div>
+
+    <div class="card">
+      <h2>Jadwal Hari Ini</h2>
+
+      <div class="jadwal">
+        <span>Belajar coding</span>
+        <span>19:00</span>
+      </div>
+
+      <div class="jadwal">
+        <span>Main ML bareng squad</span>
+        <span>21:00</span>
+      </div>
+
+      <div class="jadwal">
+        <span>Nabung mingguan</span>
+        <span>22:00</span>
+      </div>
+
+      <a href="#" class="btn">Tambah Jadwal</a>
+    </div>
+
+    <div class="card">
+      <h2>Target Bulan Ini</h2>
+
+      <div class="jadwal">
+        <span>Push rank</span>
+        <span>Mythic</span>
+      </div>
+
+      <div class="jadwal">
+        <span>Belajar HTML & CSS</span>
+        <span>70%</span>
+      </div>
+
+      <div class="jadwal">
+        <span>Kurangi rebahan</span>
+        <span>Masih gagal</span>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Website keren juga awalnya cuma layar kosong. Bedanya dia gak males.”
+    </div>
+
+  </div>
+
+  <script>
+    function updateClock(){
+      const now = new Date();
+
+      let jam = String(now.getHours()).padStart(2, '0');
+      let menit = String(now.getMinutes()).padStart(2, '0');
+      let detik = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById("clock").innerHTML =
+      jam + ":" + menit + ":" + detik;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
